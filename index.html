@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × Wild Alaskan Company | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Wild Alaskan Company · Product Development Team · Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight, depth, and deliverables Gather produces for Wild Alaskan Company — from new box concepts to subscriber retention drivers — all within 7 days of project kick-off.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for Wild Alaskan Company</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: CONCEPT TESTING — NEW BOX & PRODUCT CONCEPTS
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>New Box Concept Testing</h2>
+        <div class="study-tag">Subscription Box & Add-On Validation · n=347 · 4 Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four new subscription box concepts were evaluated via conversational concept test with current Wild Alaskan Company members and prospective subscribers. Respondents engaged in adaptive dialogue probing initial reactions, perceived value vs. current boxes (Wild Salmon, Wild Combo, Wild White Fish), willingness to pay, and competitive comparison to ButcherBox, Sizzlefish, and Vital Choice.</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">81%</div><div class="lbl">Top Concept Appeal</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Purchase Intent</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">58%</div><div class="lbl">Would Upgrade Box</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,214</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Purchase Intent Distribution</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Subscription Barriers (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Price per portion</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--mars-red);">52%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Freezer space</span><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--coral);">41%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Limited species variety</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--gold);">33%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Cooking confidence</span><div class="bar-track"><div class="bar-fill" style="width:27%;background:var(--teal);">27%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Commitment anxiety</span><div class="bar-track"><div class="bar-fill" style="width:19%;background:var(--violet);">19%</div></div></div>
+      </div>
+    </div>
+
+    <!-- Verbatims -->
+    <div class="verbatim-grid">
+      <div class="verbatim">"A 'Date Night' box with two premium sockeye fillets plus a recipe card and seasoning? I'd pay $45 for that easy. It replaces a $90 restaurant dinner."<div class="v-meta">— Female, 36, Concept A "Date Night Box"</div></div>
+      <div class="verbatim">"I already get the Wild Combo box but I'd switch in a heartbeat for one with halibut included every month. That's the fish I actually want but can never justify the add-on price."<div class="v-meta">— Male, 42, Concept B "Premium Catch Box"</div></div>
+      <div class="verbatim">"The smoked salmon sampler concept is genius — I go through $30 of lox a month from Costco anyway. Having it shipped wild-caught from Alaska would make me feel way better."<div class="v-meta">— Female, 29, Concept C "Smokehouse Box"</div></div>
+      <div class="verbatim">"I love the idea but my freezer is already stuffed. If you could do a smaller box — like 4 portions instead of 12 — I'd sign up tomorrow."<div class="v-meta">— Male, 31, Concept D "Starter Box"</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE TRACKING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Brand Sentiment & Competitive Landscape</h2>
+        <div class="study-tag">Cross-Category Perception & Equity · n=483 · 8 Brands Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">Consumers described their relationship with Wild Alaskan Company and key competitors — ButcherBox, Vital Choice, Sizzlefish, Crowd Cow, Sitka Salmon Shares, Costco seafood, and Whole Foods — through projective exercises, spontaneous word association, and competitive trade-off scenarios. Sentiment was scored and themed at the response level.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+47</div><div class="lbl">WAC Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+31</div><div class="lbl">Vital Choice Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">+26</div><div class="lbl">ButcherBox Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">2.8×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <!-- Perceptual Map -->
+      <div class="card">
+        <div class="card-label">Perceptual Map — Seafood Delivery Landscape</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Premium</div>
+          <div class="pm-label bottom">Value</div>
+          <div class="pm-label left">Conventional</div>
+          <div class="pm-label right">Mission-Driven</div>
+        </div>
+      </div>
+      <!-- Emotional Territory -->
+      <div class="card">
+        <div class="card-label">Emotional Territory Ownership</div>
+        <div class="chart-wrap"><canvas id="c2_emotion"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Sentiment Trend -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Sentiment Trend — Quarterly Narrative Shift (Indexed)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Wild Alaskan feels like it belongs to a family, not a corporation. When I open the box it feels like my uncle sent me fish from his boat."<div class="v-meta">— Female, 38, Brand Personification</div></div>
+      <div class="verbatim">"ButcherBox added seafood but it feels like an afterthought. Their beef is incredible, their salmon is… fine. WAC is the specialist."<div class="v-meta">— Male, 44, Competitive Trade-off</div></div>
+      <div class="verbatim">"Vital Choice has that clinical health-brand energy. Wild Alaskan feels more like an adventure — like I'm connected to actual fishermen in Alaska."<div class="v-meta">— Female, 33, Projective Exercise</div></div>
+      <div class="verbatim">"I trust Costco on price but I don't trust them on sourcing. Half the salmon there is farmed Atlantic and they make it really hard to tell."<div class="v-meta">— Male, 51, Spontaneous Association</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: OCCASION & USAGE MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>Occasion & Usage Mapping</h2>
+        <div class="study-tag">Seafood Demand Space Discovery · n=412 · 1,089 Meal Occasions Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through recent real seafood cooking and consumption moments in dialogue form. Our AI moderator probed on context, meal confidence, who they were cooking for, alternatives considered, and satisfaction — surfacing 12 distinct demand spaces, including 3 emergent occasions not present in WAC's current box positioning.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">12</div><div class="lbl">Demand Spaces Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Emergent Occasions</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">$28M</div><div class="lbl">Est. Whitespace Value</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,089</div><div class="lbl">Moments Captured</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">Seafood Cooking Occasion Heatmap — Frequency × Day of Week</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <!-- Demand Space Chart + Whitespace -->
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Demand Spaces by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_demand"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Whitespace Opportunities</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "Weeknight 20-Minute Protein"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Tue–Thu dinners where the need state is speed + health. Consumers default to chicken breast because fish feels harder to cook. Pre-seasoned or pre-marinated portions with foolproof instructions could unlock this. <strong>Est. $12M incremental.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "Weekend Showpiece"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Sat/Sun entertaining with guests. Consumers want a "wow" dish — whole grilled salmon, cedar-plank sockeye, crab legs. Currently buying these at Whole Foods for 2× the price because WAC doesn't position for this moment. <strong>Est. $9M opportunity.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">🥗 "Lunch Prep Hero"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Sunday batch-cooking for workweek lunches. Consumers want pre-portioned, quick-thaw salmon and cod they can pair with grain bowls. Smoked and canned options under-marketed for this space. <strong>Est. $7M opportunity.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Tuesday night, kids are hungry, I have 25 minutes. I'll grab chicken every time because I know it'll work. Fish feels like a gamble — what if I overcook it and waste a $15 fillet?"<div class="v-meta">— Female, 37, Weeknight Occasion</div></div>
+      <div class="verbatim">"When we have friends over on Saturday, I want to put a whole salmon on the grill and have everyone lose their minds. But I need it to be idiot-proof."<div class="v-meta">— Male, 41, Weekend Entertaining</div></div>
+      <div class="verbatim">"I meal-prep every Sunday and I'd kill for individually vacuum-sealed portions I can just drop in a bowl of warm water and have ready in 10 minutes."<div class="v-meta">— Female, 28, Lunch Prep</div></div>
+      <div class="verbatim">"Friday night is our seafood night. Always has been. But I'd love it if my box was curated around that ritual — a special Friday portion with a recipe."<div class="v-meta">— Male, 45, Friday Night Ritual</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: MILLENNIAL HEALTH-CONSCIOUS CONSUMER
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Millennial & Health-Forward Consumer Study</h2>
+        <div class="study-tag">Next-Gen Subscriber Architecture · n=389 · Ages 27–42</div>
+      </div>
+    </div>
+    <p class="study-intro">Mobile-first conversational interviews targeting health-conscious millennials — WAC's core growth demographic. Respondents engaged in projective exercises, competitive brand sorts, dietary identity mapping, and subscription decision simulations. 2.4× higher completion rate than traditional surveys in this cohort.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">19.2 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">73%</div><div class="lbl">Want Omega-3 Info</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">64%</div><div class="lbl">Sustainability-Driven</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Discovery Channels — Millennials</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Purchase Decision Drivers</div>
+        <div class="chart-wrap"><canvas id="c4_drivers"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Dietary Identity & Seafood Frequency</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">Pescatarian</span><div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--teal);">4.2×/wk</div></div></div>
+          <div class="bar-item"><span class="bar-label">Flexitarian</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--teal);">2.8×/wk</div></div></div>
+          <div class="bar-item"><span class="bar-label">Paleo/Whole30</span><div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--mars-blue);">2.4×/wk</div></div></div>
+          <div class="bar-item"><span class="bar-label">Keto</span><div class="bar-track"><div class="bar-fill" style="width:49%;background:var(--mars-blue);">2.1×/wk</div></div></div>
+          <div class="bar-item"><span class="bar-label">No specific diet</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--text2);">1.4×/wk</div></div></div>
+          <div class="bar-item"><span class="bar-label">Plant-forward</span><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--text2);">1.1×/wk</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Millennials Say About WAC</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Trustworthy</span>
+          <span class="seg-tag">Wild-Caught</span>
+          <span class="seg-tag">Family Story</span>
+          <span class="seg-tag">Sustainable</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Pricey</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Limited Flexibility</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"I tell all my friends about Wild Alaskan. The story of the family — the generational fishing thing — that's what sold me. It's not just a company, it's people I want to support."<div class="v-meta">— Female, 34</div></div>
+        <div class="verbatim">"I wish I could customize my box more. Some months I want all salmon, other months I want to try something new like black cod. The preset boxes feel limiting."<div class="v-meta">— Male, 30</div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I started eating more fish when my doctor told me my inflammation markers were high. Now I eat salmon three times a week and my bloodwork is totally different."<div class="v-meta">— Female, 38, Health-Motivated</div></div>
+      <div class="verbatim">"I left ButcherBox because they kept sending me farmed Atlantic salmon and calling it premium. When I found Wild Alaskan and everything was genuinely wild-caught from Alaska, I was done looking."<div class="v-meta">— Male, 35, Switcher</div></div>
+      <div class="verbatim">"The sustainability thing isn't just a nice-to-have for me — it's a requirement. If I can't verify where my food comes from, I won't buy it. Period."<div class="v-meta">— Female, 29, Values-Driven</div></div>
+      <div class="verbatim">"$12-14 a portion sounds expensive until you realize a mediocre salmon entrée at a restaurant is $32. I just need help doing that math before I commit."<div class="v-meta">— Male, 33, Price-Sensitive</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: SUBSCRIPTION RETENTION & CHURN
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🔄</div>
+      <div>
+        <h2>Subscription Retention & Churn Deep Dive</h2>
+        <div class="study-tag">Member Lifecycle Psychographics · n=461 · 4 Subscriber Archetypes</div>
+      </div>
+    </div>
+    <p class="study-intro">Active members, paused members, and churned subscribers engaged in 20+ minute conversations about their subscription journey with Wild Alaskan Company. We probed on initial sign-up motivation, satisfaction trajectory, skip/pause triggers, and what would bring churned members back. Four distinct subscriber archetypes emerged with dramatically different retention levers.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Subscriber Archetypes</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">68%</div><div class="lbl">Churned: Would Return</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">Month 4</div><div class="lbl">Critical Churn Window</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Churn Reason Hierarchy — Churned Members</div>
+        <div class="chart-wrap"><canvas id="c5_churn"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Subscriber Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🐟 Seafood Evangelists (24%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Cook fish 3–5×/week. Longest tenure. Want premium species, rare cuts, and insider access. Lowest churn risk. Would pay more for halibut and king salmon guarantees.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">🏠 Family Feeders (31%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Subscribe to get the family eating healthier. Need easy recipes and kid-friendly species (cod, mild salmon). Churn when kids reject fish 2–3 times. Retention lever: cooking support.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">💪 Wellness Optimizers (27%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Driven by omega-3s, protein macros, anti-inflammatory goals. Want nutrition data on every species. Churn to competitors who offer better health-forward messaging. Would love functional "meal plan" integration.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🎁 Gift-to-Self Treaters (18%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Subscribed as a treat or after receiving a gift box. Lowest engagement. Highest churn at month 3–4 when novelty fades. Need re-engagement before the "is this worth it?" moment hits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Retention Curve -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Subscriber Retention Curve by Archetype (% Active at Month N)</div>
+      <div class="chart-wrap"><canvas id="c5_retention"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I've been a member for 14 months and I still get excited on delivery day. The sockeye is consistently incredible. I just wish I could lock in halibut every month without the add-on lottery."<div class="v-meta">— Male, 47, Seafood Evangelist</div></div>
+      <div class="verbatim">"My 7-year-old won't eat salmon no matter what I do. But she devours the cod when I bread it. If the box had more kid-friendly fish and a recipe that my kids would actually follow, I'd stay forever."<div class="v-meta">— Female, 39, Family Feeder</div></div>
+      <div class="verbatim">"I cancelled because I had a freezer full of fish I hadn't cooked yet. I felt guilty skipping AND guilty about the fish piling up. A smaller, more flexible shipment schedule would've saved me."<div class="v-meta">— Female, 32, Churned — Gift-to-Self</div></div>
+      <div class="verbatim">"I need to know exactly how many grams of omega-3 are in each portion. I track everything in MyFitnessPal. Wild Alaskan's site doesn't make this easy — Vital Choice does."<div class="v-meta">— Male, 34, Wellness Optimizer</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for Wild Alaskan Company</div>
+    <p class="s-desc">We recommend starting with the subscription retention study — understanding why members stay, pause, and churn is the fastest path to measurable impact.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: CONCEPT TESTING ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Date Night Box"', 'Concept B\n"Premium Catch"', 'Concept C\n"Smokehouse Box"', 'Concept D\n"Starter Box"'],
+    datasets: [
+      {label:'Appeal', data:[81,74,68,72], backgroundColor:COLORS.blue},
+      {label:'Uniqueness', data:[76,62,71,45], backgroundColor:COLORS.teal},
+      {label:'Value Perception', data:[69,53,66,78], backgroundColor:COLORS.gold},
+      {label:'Purchase Intent', data:[77,68,63,71], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:11}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely subscribe','Probably subscribe','Might try','Probably not','Definitely not'],
+    datasets: [
+      {label:'Date Night Box', data:[31,41,17,8,3], backgroundColor:COLORS.blue},
+      {label:'Premium Catch', data:[22,39,24,11,4], backgroundColor:COLORS.teal},
+      {label:'Starter Box', data:[26,37,21,12,4], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const brands = [
+  {name:"Wild Alaskan Co.", x:68, y:30, size:44, color:COLORS.blue},
+  {name:"Vital Choice", x:72, y:22, size:32, color:COLORS.teal},
+  {name:"Sitka Salmon", x:74, y:35, size:28, color:COLORS.gold},
+  {name:"ButcherBox", x:42, y:42, size:38, color:COLORS.text2},
+  {name:"Sizzlefish", x:50, y:48, size:30, color:COLORS.coral},
+  {name:"Crowd Cow", x:55, y:38, size:28, color:COLORS.violet},
+  {name:"Costco", x:28, y:68, size:40, color:COLORS.text2},
+  {name:"Whole Foods", x:45, y:30, size:34, color:'#8B9DAF'},
+];
+const map = document.getElementById('percMap');
+brands.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_emotion'), {
+  type: 'radar',
+  data: {
+    labels: ['Trust', 'Purity', 'Adventure', 'Community', 'Wellness', 'Indulgence'],
+    datasets: [
+      {label:"Wild Alaskan Co.", data:[89,91,78,82,76,61], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Vital Choice", data:[82,84,42,38,88,45], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+      {label:"ButcherBox", data:[71,52,55,62,58,72], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026'],
+    datasets: [
+      {label:"Wild Alaskan Co.", data:[100,104,107,111,114], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"Vital Choice", data:[100,101,103,102,104], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:"ButcherBox", data:[100,98,96,94,91], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"Costco Seafood", data:[100,99,97,95,93], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:85,max:120,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: OCCASION HEATMAP ═══
+const heatData = {
+  rows: ['Quick weeknight dinner','Weekend entertaining','Meal prep Sunday','Friday night ritual','Lunch protein bowl','Kids\' dinner','Post-workout meal','Special occasion'],
+  cols: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+  vals: [
+    [62,74,71,68,42,28,35],
+    [8,6,10,12,38,82,72],
+    [12,8,6,8,14,22,78],
+    [5,4,6,8,76,32,18],
+    [52,58,55,51,38,22,42],
+    [28,35,38,42,48,55,45],
+    [42,44,38,46,28,62,48],
+    [4,3,5,6,22,38,28],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_demand'), {
+  type: 'bar',
+  data: {
+    labels: ['Quick\nWeeknight','Weekend\nEntertaining','Meal Prep\nSunday','Friday\nRitual','Lunch\nProtein','Kids\'\nDinner','Post-\nWorkout','Special\nOccasion'],
+    datasets: [{
+      data: [78,72,68,64,57,51,48,34],
+      backgroundColor: [COLORS.blue, COLORS.red, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: MILLENNIAL HEALTH-FORWARD ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Instagram','Podcast Ad','Friend/Family','Google Search','Facebook','YouTube','Influencer/Blog'],
+    datasets: [{
+      data: [27,22,19,14,8,6,4],
+      backgroundColor: [COLORS.deep, COLORS.coral, COLORS.teal, COLORS.gold, COLORS.blue, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_drivers'), {
+  type: 'bar',
+  data: {
+    labels: ['Wild-Caught\nSourcing','Sustainability\nPractices','Health\nBenefits','Convenience','Taste\nQuality','Price/\nValue','Brand\nStory'],
+    datasets: [
+      {label:'Importance Score', data:[91,83,79,74,88,67,62], backgroundColor:COLORS.teal},
+      {label:'WAC Delivery Score', data:[94,87,68,72,91,52,85], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: SUBSCRIPTION RETENTION ═══
+new Chart(document.getElementById('c5_churn'), {
+  type: 'bar',
+  data: {
+    labels: ["Freezer\nOverload","Too\nExpensive","Cooking\nFatigue","Not Enough\nVariety","Forgot to\nSkip","Moved to\nCompetitor","Dietary\nChange","Shipping\nIssues"],
+    datasets: [{
+      label:'% of Churned Citing',
+      data: [43,38,29,26,21,14,11,8],
+      backgroundColor: [COLORS.red, COLORS.coral, COLORS.gold, COLORS.blue, COLORS.teal, COLORS.violet, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:50,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('c5_retention'), {
+  type: 'line',
+  data: {
+    labels: ['Month 1','Month 2','Month 3','Month 4','Month 5','Month 6','Month 8','Month 10','Month 12'],
+    datasets: [
+      {label:'Seafood Evangelists', data:[100,98,96,95,93,92,90,89,87], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:'Family Feeders', data:[100,94,87,79,74,70,64,60,57], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:'Wellness Optimizers', data:[100,95,89,82,76,71,65,61,58], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:'Gift-to-Self Treaters', data:[100,88,72,58,48,42,34,29,24], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:0,max:105,ticks:{callback:v=>v+'%'}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+</script>
+</body>
+</html>
